@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 100% 97%;
+    --foreground: 224 71% 4%;
+    --card: 210 100% 100%;
+    --card-foreground: 224 71% 4%;
+    --popover: 210 100% 100%;
+    --popover-foreground: 224 71% 4%;
+    --primary: 210 96% 73%;
+    --primary-foreground: 224 71% 4%;
+    --secondary: 210 40% 90%;
+    --secondary-foreground: 224 71% 4%;
+    --muted: 210 40% 93%;
+    --muted-foreground: 224 71% 25%;
+    --accent: 30 100% 60%;
+    --accent-foreground: 224 71% 4%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 210 40% 85%;
+    --input: 210 40% 90%;
+    --ring: 210 96% 73%;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.5rem;
+  }
+  .dark {
+    --background: 224 71% 4%;
+    --foreground: 210 40% 98%;
+    --card: 224 71% 4%;
+    --card-foreground: 210 40% 98%;
+    --popover: 224 71% 4%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 210 96% 73%;
+    --primary-foreground: 224 71% 4%;
+    --secondary: 210 40% 15%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 210 40% 15%;
+    --muted-foreground: 210 40% 60%;
+    --accent: 30 100% 60%;
+    --accent-foreground: 224 71% 4%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 210 40% 20%;
+    --input: 210 40% 15%;
+    --ring: 210 96% 73%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .node-wall {
+    animation: wall-animation 0.3s ease-out forwards;
+  }
+
+  .node-visited {
+    animation: visited-animation 1s forwards;
+  }
+  
+  .node-path {
+    animation: path-animation 0.5s forwards;
+  }
+}
+
+@keyframes wall-animation {
+  0% {
+    transform: scale(0.5);
+    background-color: hsl(var(--background));
+    border-radius: 100%;
+  }
+  50% {
+    background-color: hsl(var(--foreground) / 0.5);
+  }
+  100% {
+    transform: scale(1);
+    background-color: hsl(var(--foreground));
+  }
+}
+
+@keyframes visited-animation {
+  0% {
+    transform: scale(0.3);
+    background-color: hsl(var(--primary) / 0.2);
+    border-radius: 100%;
+  }
+  50% {
+    background-color: hsl(var(--primary) / 0.5);
+  }
+  75% {
+    transform: scale(1.2);
+    background-color: hsl(var(--primary) / 0.75);
+  }
+  100% {
+    transform: scale(1);
+    background-color: hsl(var(--primary) / 0.9);
+  }
+}
+
+@keyframes path-animation {
+  0% {
+    transform: scale(0.6);
+    background-color: hsl(var(--accent));
+  }
+  100% {
+    transform: scale(1);
+    background-color: hsl(var(--accent));
+  }
+}
